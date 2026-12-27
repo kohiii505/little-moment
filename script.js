@@ -1,9 +1,4 @@
 
-/* =================================
-   A LITTLE MOMENT ♡
-   Complete animation sequence
-================================= */
-
 const girlBubble = document.getElementById("girlBubble");
 const boyBubble = document.getElementById("boyBubble");
 
@@ -11,13 +6,17 @@ const girl = document.getElementById("girl");
 const boy = document.getElementById("boy");
 
 const chocolate = document.getElementById("chocolate");
-const ending = document.getElementById("ending");
 const scene = document.querySelector(".scene");
 
-const wait = (milliseconds) =>
-    new Promise(resolve => setTimeout(resolve, milliseconds));
+const wait = ms =>
+    new Promise(resolve => setTimeout(resolve, ms));
 
-/* SPEECH BUBBLE CONTROL */
+/* DIALOGUE */
+
+function hideBubble(bubble) {
+    bubble.style.opacity = "0";
+    bubble.style.transform = "translateY(8px)";
+}
 
 function showBubble(bubble, message) {
     bubble.textContent = message;
@@ -25,42 +24,36 @@ function showBubble(bubble, message) {
     bubble.style.transform = "translateY(0)";
 }
 
-function hideBubble(bubble) {
-    bubble.style.opacity = "0";
-    bubble.style.transform = "translateY(8px)";
-}
+async function dialogue(character, message, duration = 2200) {
+    const current = character === "girl"
+        ? girlBubble
+        : boyBubble;
 
-async function dialogue(from, message, duration = 2200) {
-    const bubble = from === "girl" ? girlBubble : boyBubble;
-    const otherBubble = from === "girl" ? boyBubble : girlBubble;
+    const other = character === "girl"
+        ? boyBubble
+        : girlBubble;
 
-    hideBubble(otherBubble);
-
+    hideBubble(other);
     await wait(350);
 
-    showBubble(bubble, message);
-
+    showBubble(current, message);
     await wait(duration);
 }
 
-/* CHOCOLATE ANIMATION */
+/* CHOCOLATE */
 
 function shrinkChocolate(amount) {
-    chocolate.style.transition = "transform 1.2s ease";
     chocolate.style.transform = `scaleX(${amount})`;
 }
 
 /* CHARACTER MOVEMENT */
 
-function moveCharacters(girlDistance, boyDistance) {
-    girl.style.transition = "transform 1.5s ease";
-    boy.style.transition = "transform 1.5s ease";
-
-    girl.style.transform = `translateX(${girlDistance}%)`;
-    boy.style.transform = `translateX(${boyDistance}%)`;
+function moveCharacters(girlPosition, boyPosition) {
+    girl.style.transform = `translateX(${girlPosition}%)`;
+    boy.style.transform = `translateX(${boyPosition}%)`;
 }
 
-/* LITTLE HEART EFFECT */
+/* FLOATING HEARTS */
 
 function createHeart() {
     const heart = document.createElement("span");
@@ -69,10 +62,10 @@ function createHeart() {
     heart.style.position = "absolute";
     heart.style.left = `${35 + Math.random() * 30}%`;
     heart.style.top = "55%";
-    heart.style.fontSize = `${16 + Math.random() * 14}px`;
+    heart.style.fontSize = "24px";
     heart.style.color = "#c83250";
-    heart.style.pointerEvents = "none";
     heart.style.zIndex = "7";
+    heart.style.pointerEvents = "none";
     heart.style.transition = "all 2s ease";
 
     scene.appendChild(heart);
@@ -86,23 +79,20 @@ function createHeart() {
     setTimeout(() => heart.remove(), 2200);
 }
 
-/* MAIN SCENE */
+/* COMPLETE SCENE */
 
 async function startScene() {
 
-    await wait(1000);
+    await wait(1200);
 
-    // First conversation
     await dialogue("girl", "nanuuu");
     await dialogue("boy", "yes, baby? ♡");
 
-    // Sharing the chocolate
     await dialogue("girl", "you're eating all of ittt");
     shrinkChocolate(0.82);
 
     await dialogue("boy", "good girl, share with me.");
 
-    // Getting closer
     shrinkChocolate(0.65);
     moveCharacters(8, -8);
 
@@ -110,7 +100,6 @@ async function startScene() {
 
     await dialogue("boy", "but youuu love mee.");
 
-    // The mwah conversation
     shrinkChocolate(0.45);
 
     await dialogue("girl", "hm. i want a mwah.");
@@ -121,35 +110,28 @@ async function startScene() {
 
     await dialogue("boy", "anything for you, kali ♡");
 
-    // The chocolate is almost gone
     shrinkChocolate(0.15);
 
-    await wait(500);
+    await wait(600);
 
     hideBubble(girlBubble);
     hideBubble(boyBubble);
 
-    // They move towards each other
-    moveCharacters(45, -45);
+    moveCharacters(35, -35);
 
-    await wait(1700);
+    await wait(1800);
 
-    // Final kiss scene
-    scene.classList.add("kiss");
-
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 10; i++) {
         createHeart();
         await wait(250);
     }
 
-    await wait(1800);
+    await wait(1200);
 
-    // Final message
     scene.classList.add("finished");
-
 }
 
-/* START WHEN PAGE LOADS */
+/* START */
 
 window.addEventListener("load", () => {
     girlBubble.style.transition = "all 0.4s ease";
