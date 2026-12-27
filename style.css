@@ -1,19 +1,12 @@
 
-/* =================================
-   A LITTLE MOMENT ♡
-   Complete scene styling
-================================= */
-
 :root {
-    --pink-bg: #f9dce2;
-    --pink-light: #fff0f2;
-    --pink-dark: #e9aebc;
-    --burgundy: #8f263d;
-    --red: #c83250;
+    --pink-bg: #f8dce3;
+    --pink-light: #fff2f3;
+    --burgundy: #85283d;
+    --red: #c83b55;
     --chocolate: #48251e;
-    --chocolate-light: #b88a66;
     --cream: #fffaf5;
-    --ink: #33272a;
+    --ink: #38272c;
 }
 
 * {
@@ -27,12 +20,10 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    overflow: hidden;
     background: #100d10;
     font-family: Georgia, serif;
 }
-
-/* MAIN ANIMATION AREA */
 
 .scene {
     position: relative;
@@ -40,10 +31,10 @@ body {
     aspect-ratio: 1.23 / 1;
     overflow: hidden;
     isolation: isolate;
-    background-color: var(--pink-bg);
+    background: var(--pink-bg);
 }
 
-/* PATTERNED BACKGROUND */
+/* BACKGROUND */
 
 .background-pattern {
     position: absolute;
@@ -53,27 +44,16 @@ body {
     background-color: var(--pink-bg);
 
     background-image:
-        radial-gradient(
-            circle,
-            rgba(200, 50, 80, 0.16) 1.5px,
-            transparent 2px
-        ),
-        radial-gradient(
-            circle,
-            rgba(255, 255, 255, 0.7) 2px,
-            transparent 3px
-        ),
+        radial-gradient(circle, rgba(200, 50, 80, 0.17) 2px, transparent 3px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.8) 2px, transparent 3px),
         repeating-linear-gradient(
             30deg,
             transparent 0 45px,
-            rgba(143, 38, 61, 0.13) 46px 54px,
+            rgba(143, 38, 61, 0.12) 46px 54px,
             transparent 55px 95px
         );
 
-    background-size:
-        45px 45px,
-        65px 65px,
-        100px 100px;
+    background-size: 45px 45px, 65px 65px, 100px 100px;
 }
 
 /* TOP RIBBON */
@@ -85,7 +65,6 @@ body {
     width: 100%;
     height: 35px;
     z-index: 5;
-
     background: var(--red);
     border-bottom: 5px solid var(--burgundy);
     box-shadow: 0 3px 0 rgba(100, 20, 40, 0.15);
@@ -94,9 +73,10 @@ body {
 .top-ribbon::before {
     content: "";
     position: absolute;
-    inset: 7px 0 auto;
+    top: 7px;
+    left: 0;
+    width: 100%;
     height: 3px;
-
     border-top: 2px dashed rgba(255, 235, 235, 0.85);
 }
 
@@ -104,12 +84,8 @@ body {
     position: absolute;
     top: -7px;
     left: 8%;
-    width: 38px;
-    height: 28px;
-
-    color: #f5a0ad;
     font-size: 36px;
-    line-height: 28px;
+    color: #f5a0ad;
     text-shadow: 1px 2px 0 var(--burgundy);
 }
 
@@ -172,8 +148,8 @@ body {
 
 .dialogue {
     position: absolute;
-    inset: 15% 3% auto;
-    height: 42%;
+    inset: 13% 3% auto;
+    height: 35%;
     z-index: 4;
     pointer-events: none;
 }
@@ -183,18 +159,16 @@ body {
     max-width: 35%;
     min-width: 100px;
     padding: 13px 17px;
-
     border-radius: 25px;
     background: var(--cream);
     color: var(--ink);
-
     font-family: Arial, sans-serif;
     font-size: clamp(10px, 2.3vw, 17px);
     font-weight: 600;
     line-height: 1.4;
     text-align: center;
-
     box-shadow: 0 3px 0 rgba(143, 38, 61, 0.08);
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 .speech-bubble::after {
@@ -209,7 +183,7 @@ body {
 
 .girl-bubble {
     top: 0;
-    left: 1%;
+    left: 2%;
 }
 
 .girl-bubble::after {
@@ -218,169 +192,61 @@ body {
 
 .boy-bubble {
     top: 18%;
-    right: 1%;
+    right: 2%;
 }
 
 .boy-bubble::after {
     right: 25px;
 }
 
-/* CHARACTERS */
+/* REAL CHARACTER IMAGES */
 
 .characters {
     position: absolute;
     inset: 0;
     z-index: 3;
+    pointer-events: none;
 }
 
 .character {
     position: absolute;
-    bottom: 7%;
-    width: 20%;
-    height: 38%;
+    bottom: 3%;
+    height: 57%;
+    width: auto;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    transition: transform 1s ease;
+    transition: transform 1.5s ease;
+}
+
+.character img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 3px 2px rgba(70, 30, 35, 0.08));
 }
 
 .girl {
-    left: 18%;
+    left: 7%;
 }
 
 .boy {
-    right: 18%;
-}
-
-/* CHARACTER HEADS */
-
-.character-head {
-    position: absolute;
-    top: 0;
-    left: 17%;
-    width: 66%;
-    height: 57%;
-}
-
-.girl-face,
-.boy-face {
-    position: absolute;
-    inset: 18% 10% 0;
-    border-radius: 46% 46% 43% 43%;
-    background: #f0c6aa;
-    border: 2px solid rgba(65, 42, 37, 0.35);
-}
-
-/* GIRL HAIR */
-
-.girl-hair {
-    position: absolute;
-    z-index: 2;
-    inset: 0 -5% 12%;
-
-    border-radius: 48% 48% 35% 40%;
-    background: #493b3a;
-
-    box-shadow:
-        -7px 12px 0 -2px #493b3a,
-        7px 15px 0 -2px #493b3a,
-        -5px 25px 0 -3px #493b3a,
-        8px 29px 0 -3px #493b3a;
-}
-
-.girl-face {
-    z-index: 1;
-}
-
-/* BOY HAIR */
-
-.boy-hair {
-    position: absolute;
-    z-index: 2;
-    inset: 0 0 30%;
-
-    border-radius: 48% 48% 35% 35%;
-    background: #292329;
-
-    box-shadow:
-        -5px 8px 0 -2px #292329,
-        5px 12px 0 -2px #292329;
-}
-
-.boy-face {
-    z-index: 1;
-}
-
-/* BOY GLASSES */
-
-.glasses {
-    position: absolute;
-    z-index: 3;
-    top: 42%;
-    left: 12%;
-    width: 76%;
-    height: 19%;
-    display: flex;
-    justify-content: space-between;
-}
-
-.glasses span {
-    width: 43%;
-    height: 100%;
-    border: 2px solid #292329;
-    border-radius: 45%;
-}
-
-/* CHARACTER BODIES */
-
-.girl-body,
-.boy-body {
-    position: absolute;
-    bottom: 0;
-    width: 65%;
-    height: 48%;
-    border-radius: 35% 35% 15% 15%;
-}
-
-.girl-body {
-    background: #e8d9ca;
-    border: 2px solid #bba99b;
-}
-
-.boy-body {
-    background: #34313b;
-    border: 2px solid #211f29;
-}
-
-.girl-sleeve,
-.boy-sleeve {
-    position: absolute;
-    top: 12%;
-    right: -18%;
-    width: 35%;
-    height: 65%;
-    border-radius: 20px;
-    transform: rotate(-35deg);
-}
-
-.girl-sleeve {
-    background: #e8d9ca;
-}
-
-.boy-sleeve {
-    background: #34313b;
+    right: 7%;
+    height: 61%;
 }
 
 /* CHOCOLATE BAR */
 
 .chocolate-container {
     position: absolute;
-    left: 34%;
-    right: 34%;
-    bottom: 24%;
-    height: 9%;
-    z-index: 2;
-
+    left: 36%;
+    right: 36%;
+    bottom: 42%;
+    height: 7%;
+    z-index: 4;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -391,53 +257,47 @@ body {
     height: 100%;
     display: flex;
     overflow: hidden;
-
     border: 3px solid #29130f;
     border-radius: 3px;
     background: var(--chocolate);
-
     box-shadow: 0 4px 0 rgba(50, 20, 10, 0.25);
+    transform-origin: center;
+    transition: transform 1.2s ease;
 }
 
 .chocolate-piece {
     flex: 1;
     border-right: 2px solid rgba(255, 255, 255, 0.12);
-
-    background-image:
-        radial-gradient(
-            circle,
-            rgba(255, 255, 255, 0.85) 2px,
-            transparent 3px
-        );
-
-    background-size: 22px 22px;
-}
-
-.chocolate-piece:last-child {
-    background: repeating-linear-gradient(
-        90deg,
-        #d6a76c 0 8px,
-        #efc78e 8px 13px
+    background: linear-gradient(
+        145deg,
+        #754331,
+        #48251e 55%,
+        #5d3027
     );
 }
 
-/* ENDING SCENE */
+.chocolate-piece:last-child {
+    background: linear-gradient(
+        145deg,
+        #e2b77f,
+        #b88a66
+    );
+}
+
+/* ENDING */
 
 .ending {
     position: absolute;
     inset: 0;
     z-index: 6;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 12px;
-
     background: rgba(249, 220, 226, 0.96);
     color: var(--burgundy);
     text-align: center;
-
     opacity: 0;
     visibility: hidden;
     transition: opacity 1s ease;
@@ -459,7 +319,7 @@ body {
     letter-spacing: 8px;
 }
 
-/* ANIMATION STATES */
+/* FINAL MOVEMENT */
 
 .scene.kiss .girl {
     transform: translateX(45%);
@@ -474,7 +334,7 @@ body {
     visibility: visible;
 }
 
-/* SMALL SCREENS */
+/* RESPONSIVE */
 
 @media (max-width: 500px) {
     .scene {
@@ -482,20 +342,24 @@ body {
     }
 
     .character {
-        width: 23%;
-    }
-
-    .girl {
-        left: 14%;
+        height: 49%;
     }
 
     .boy {
-        right: 14%;
+        height: 53%;
+    }
+
+    .girl {
+        left: 3%;
+    }
+
+    .boy {
+        right: 3%;
     }
 
     .chocolate-container {
-        left: 33%;
-        right: 33%;
+        left: 35%;
+        right: 35%;
     }
 
     .speech-bubble {
